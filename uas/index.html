@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chatbot Klinik Sehat</title>
+  <style>
+    :root{
+      --bg:#f4f7fb;
+      --card:#ffffff;
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --user:#DCF8C6;
+      --bot:#ffffff;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%;margin:0;background:var(--bg);}
+    .wrap{height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+    .chat-card{width:100%;max-width:820px;height:86vh;background:linear-gradient(180deg,#fff,#fbfdff);box-shadow:0 10px 30px rgba(20,20,40,0.06);border-radius:12px;display:flex;flex-direction:column;overflow:hidden}
+    .header{padding:18px 22px;border-bottom:1px solid #eef2ff;display:flex;align-items:center;gap:14px}
+    .brand{display:flex;flex-direction:column}
+    .brand h1{margin:0;font-size:18px;color:#0f172a}
+    .brand p{margin:0;font-size:13px;color:var(--muted)}
+    .messages{flex:1;padding:18px;overflow:auto;background:linear-gradient(180deg,transparent,rgba(230,244,255,0.4));}
+    .msg{display:flex;margin-bottom:12px;align-items:flex-end}
+    .msg.user{justify-content:flex-end}
+    .bubble{max-width:70%;padding:12px 14px;border-radius:12px;box-shadow:0 3px 8px rgba(16,24,40,0.04);font-size:14px;line-height:1.35}
+    .bubble.user{background:var(--user);border-bottom-right-radius:6px}
+    .bubble.bot{background:var(--bot);border-bottom-left-radius:6px;border:1px solid #eef2ff}
+    .meta{font-size:11px;color:var(--muted);margin-top:6px}
+    .input-area{padding:14px;border-top:1px solid #eef2ff;display:flex;gap:8px;align-items:center}
+    .input-area input{flex:1;padding:10px 12px;border-radius:10px;border:1px solid #e6eefc;background:transparent;font-size:14px}
+    .input-area button{background:var(--accent);color:white;padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .hint{font-size:12px;color:var(--muted);padding:10px 18px;border-top:1px dashed #eef2ff}
+    .small{font-size:12px;color:var(--muted)}
+    .loader{width:18px;height:18px;border-radius:50%;border:3px solid rgba(0,0,0,0.08);border-top-color:var(--accent);animation:spin 1s linear infinite;display:inline-block}
+    @keyframes spin{to{transform:rotate(360deg)}}
+
+    /* responsive */
+    @media (max-width:520px){.chat-card{height:92vh}} 
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <main class="chat-card" role="main">
+      <header class="header">
+        <div style="width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,#f0f9ff,#e6f0ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#0f172a">KS</div>
+        <div class="brand">
+          <h1>Klinik Sehat — Chatbot</h1>
+          <p>Butuh info jam buka, layanan, atau kontak? Tanya saja 😊</p>
+        </div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <div class="hint small" id="status">Terhubung: <span id="conn">online</span></div>
+
+      <div class="input-area">
+        <input id="input" placeholder="Ketik pesan... (tekan Enter untuk kirim)" autocomplete="off" />
+        <button id="sendBtn">Kirim</button>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // --- CONFIG ---
+    // Ubah URL jika backend Anda berada di path/host berbeda
+    const API_ENDPOINT = 'http://localhost:5000/chat'; // expect POST { message: "..." } -> responds JSON { reply: "..." }
+
+    const messagesEl = document.getElementById('messages');
+    const inputEl = document.getElementById('input');
+    const sendBtn = document.getElementById('sendBtn');
+    const statusEl = document.getElementById('conn');
+
+    function appendMessage(text, who='bot', meta=null){
+      const wrapper = document.createElement('div');
+      wrapper.className = 'msg ' + (who==='user' ? 'user' : 'bot');
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble ' + (who==='user' ? 'user' : 'bot');
+      bubble.textContent = text;
+      wrapper.appendChild(bubble);
+      if(meta){
+        const m = document.createElement('div'); m.className='meta'; m.textContent = meta; wrapper.appendChild(m);
+      }
+      messagesEl.appendChild(wrapper);
+      messagesEl.scrollTop = messagesEl.scrollHeight - messagesEl.clientHeight;
+    }
+
+    function setStatus(txt){ statusEl.textContent = txt; }
+
+    async function sendMessage(){
+      const text = inputEl.value.trim();
+      if(!text) return;
+      appendMessage(text,'user');
+      inputEl.value = '';
+      // show typing placeholder
+      const typingId = 'typing-'+Date.now();
+      appendMessage('Sedang membalas...','bot');
+      try{
+        const resp = await fetch(API_ENDPOINT, {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body: JSON.stringify({ message: text })
+        });
+        if(!resp.ok) throw new Error('HTTP ' + resp.status);
+        const data = await resp.json();
+        // remove last "Sedang membalas..." by replacing last bot bubble
+        // simple approach: remove last child if it contains placeholder
+        const last = messagesEl.lastElementChild;
+        if(last && last.textContent && last.textContent.includes('Sedang membalas')){
+          messagesEl.removeChild(last);
+        }
+        const reply = (data && (data.reply || data.answer || data.response)) || 'Maaf, terjadi kesalahan format respons dari server.';
+        appendMessage(reply,'bot');
+        setStatus('online');
+      }catch(err){
+        // remove typing placeholder
+        const last = messagesEl.lastElementChild;
+        if(last && last.textContent && last.textContent.includes('Sedang membalas')){
+          messagesEl.removeChild(last);
+        }
+        appendMessage('Maaf, gagal terhubung ke server. Periksa koneksi atau URL endpoint. ('+err.message+')','bot');
+        setStatus('offline');
+        console.error(err);
+      }
+    }
+
+    sendBtn.addEventListener('click', sendMessage);
+    inputEl.addEventListener('keydown', (e)=>{ if(e.key==='Enter') sendMessage(); });
+
+    // welcome message
+    appendMessage('Halo! Saya Chatbot Klinik Sehat. Silakan ketik pertanyaan Anda — mis. "jam buka", "cara pendaftaran", atau "biaya".','bot');
+
+    // OPTIONAL: small helper to prefill test
+    // window.test = () => { inputEl.value = 'jam buka'; sendMessage(); }
+  </script>
+</body>
+</html>

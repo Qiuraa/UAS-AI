@@ -1,0 +1,131 @@
+﻿text,label
+Selamat pagi,ucapan
+Halo klinik,ucapan
+Apakah klinik sudah buka?,jam_buka
+Kapan jam buka klinik ini?,jam_buka
+Jam tutupnya jam berapa ya?,jam_buka
+Apakah buka hari Minggu?,jam_buka
+Saya ingin daftar pemeriksaan,cara_pendaftaran
+Bagaimana cara daftar ke dokter?,cara_pendaftaran
+Bisa daftar lewat WA?,cara_pendaftaran
+Saya mau buat janji dengan dokter,cara_pendaftaran
+Alamat kliniknya di mana?,lokasi
+Di mana lokasi klinik Anda?,lokasi
+Arah ke klinik dari stasiun bagaimana?,lokasi
+Apa saja layanan yang tersedia di klinik ini?,layanan
+Apakah ada layanan gigi?,layanan
+Apakah klinik menyediakan vaksinasi?,layanan
+Siapa nama dokternya?,dokter
+Dokternya spesialis apa?,dokter
+Apakah dokternya laki-laki atau perempuan?,dokter
+Berapa biaya pemeriksaan umum?,biaya
+Apakah bisa pakai BPJS?,biaya
+Apakah klinik menerima asuransi?,biaya
+Nomor telepon klinik berapa?,kontak
+Bisa dihubungi lewat WhatsApp?,kontak
+Apakah ada email klinik?,kontak
+Terima kasih,ucapan
+Makasih ya,ucapan
+Sampai jumpa,ucapan
+Apakah buka di hari libur nasional?,jam_buka
+Jam operasionalnya dari jam berapa sampai jam berapa?,jam_buka
+Saya mau daftar pemeriksaan besok,cara_pendaftaran
+Bagaimana prosedur pendaftaran pasien baru?,cara_pendaftaran
+Apakah bisa daftar langsung di tempat?,cara_pendaftaran
+Alamat lengkap klinik ini di mana?,lokasi
+Kliniknya dekat dengan mana ya?,lokasi
+Apakah ada layanan laboratorium?,layanan
+Apakah ada layanan konsultasi gizi?,layanan
+Dokternya praktek setiap hari?,dokter
+Kapan jadwal praktik dokter?,dokter
+Berapa tarif konsultasi?,biaya
+Apakah ada biaya tambahan untuk obat?,biaya
+Bisa hubungi klinik lewat nomor apa?,kontak
+Ada nomor WhatsApp admin?,kontak
+Hai,ucapan
+Halo selamat sore,ucapan
+Apakah klinik buka sore hari?,jam_buka
+Sampai jam berapa kliniknya buka malam?,jam_buka
+Saya mau buat janji untuk pemeriksaan besok,cara_pendaftaran
+Apa perlu kartu identitas untuk daftar?,cara_pendaftaran
+Apakah bisa daftar tanpa kartu BPJS?,cara_pendaftaran
+Alamat kliniknya di jalan apa?,lokasi
+Bagaimana cara menuju ke klinik dari alun-alun?,lokasi
+Apa layanan yang tersedia selain pemeriksaan umum?,layanan
+Apakah klinik bisa suntik vitamin?,layanan
+Siapa nama dokter yang jaga hari ini?,dokter
+Apakah dokter sedang praktek sekarang?,dokter
+Berapa harga konsultasi umum?,biaya
+Bisa bayar pakai kartu debit?,biaya
+Apakah ada nomor darurat klinik?,kontak
+Bisa kirim pesan lewat WA?,kontak
+Selamat malam,ucapan
+Terima kasih atas bantuannya,ucapan
+Saya mau tahu jam operasionalnya,jam_buka
+Kapan buka lagi setelah libur?,jam_buka
+Saya mau mendaftar untuk hari Senin,cara_pendaftaran
+Bagaimana cara konfirmasi janji yang sudah dibuat?,cara_pendaftaran
+Bisa daftar untuk orang lain?,cara_pendaftaran
+Alamatnya dekat RS apa?,lokasi
+Kliniknya di kota bagian mana?,lokasi
+Apa klinik menyediakan pemeriksaan darah?,layanan
+Apakah bisa tes kolesterol di sini?,layanan
+Dokter praktek dari jam berapa?,dokter
+Apakah hanya ada satu dokter di sini?,dokter
+Berapa biaya kontrol rutin?,biaya
+Apakah harga obat sudah termasuk biaya konsultasi?,biaya
+Ada nomor telepon resepsionis?,kontak
+Nomor WhatsApp resepsionis berapa?,kontak
+Selamat siang,ucapan
+Permisi,ucapan
+Apakah buka setiap hari?,jam_buka
+Apakah tutup pada hari Minggu?,jam_buka
+Saya ingin daftar untuk pemeriksaan gigi,cara_pendaftaran
+Bisa pesan jadwal lewat telepon?,cara_pendaftaran
+Apa perlu datang langsung untuk mendaftar?,cara_pendaftaran
+Alamat lengkap kliniknya di mana ya?,lokasi
+Arah ke klinik dari terminal gimana?,lokasi
+Apa layanan unggulan klinik ini?,layanan
+Apakah ada layanan konsultasi anak?,layanan
+Dokter jaga siapa hari ini?,dokter
+Apakah dokter masih menerima pasien sore ini?,dokter
+Berapa kisaran biaya periksa umum?,biaya
+Apakah bisa bayar tunai dan non tunai?,biaya
+Nomor kontak klinik bisa dihubungi jam berapa saja?,kontak
+Bisa hubungi lewat WA atau telepon saja?,kontak
+Halo apa kabar?,ucapan
+Selamat datang,ucapan
+Kapan jam buka di pagi hari?,jam_buka
+Apakah buka sampai malam hari?,jam_buka
+Saya ingin buat janji dengan dokter besok pagi,cara_pendaftaran
+Apakah perlu mendaftar sehari sebelumnya?,cara_pendaftaran
+Bisa daftar langsung tanpa antre?,cara_pendaftaran
+Alamat klinik di daerah mana ya?,lokasi
+Apa patokan menuju klinik dari lampu merah?,lokasi
+Apa saja jenis layanan yang disediakan?,layanan
+Apakah ada layanan tes kesehatan umum?,layanan
+Nama dokternya siapa ya?,dokter
+Apakah dokter praktik setiap hari?,dokter
+Berapa biaya periksa hari ini?,biaya
+Bisa bayar pakai QRIS?,biaya
+Apakah ada nomor admin untuk dihubungi?,kontak
+Nomor WhatsApp admin klinik berapa?,kontak
+Selamat sore,ucapan
+Terima kasih infonya,ucapan
+Apakah klinik buka tanggal merah?,jam_buka
+Jam operasional hari Sabtu sampai jam berapa?,jam_buka
+Saya mau buat janji untuk hari Jumat,cara_pendaftaran
+Bagaimana cara membatalkan pendaftaran?,cara_pendaftaran
+Bisa daftar lewat situs web?,cara_pendaftaran
+Klinik ini ada di mana tepatnya?,lokasi
+Arah ke klinik dari jalan utama gimana?,lokasi
+Apakah klinik punya layanan konsultasi online?,layanan
+Apakah bisa suntik vaksin flu?,layanan
+Dokter praktik jam berapa saja?,dokter
+Apakah dokter ada di tempat sekarang?,dokter
+Berapa biaya untuk vaksinasi?,biaya
+Bisa bayar pakai e-wallet?,biaya
+Nomor hotline klinik berapa?,kontak
+Bisa hubungi lewat email juga?,kontak
+Selamat pagi semuanya,ucapan
+Terima kasih atas informasinya,ucapan
